@@ -11,6 +11,8 @@ library(tidyverse)
 library(scales)
 library(knitr)
 library(sf)
+library(arrow)
+library(geoarrow)  # lets sf::st_as_sf() read GeoParquet with its CRS
 
 find_repo_root <- function(start_path = getwd()) {
   current <- normalizePath(start_path, mustWork = TRUE)
@@ -225,7 +227,7 @@ state_map_path <- function(state_name) {
     state_name == "West Bengal" ~ "westbengal",
     TRUE ~ NA_character_
   )
-  file.path(repo_root, "geo", "maps", folder, paste0(folder, ".assembly.shp"))
+  file.path(repo_root, "geo", "maps", folder, paste0(folder, ".assembly.parquet"))
 }
 
 constituency_region <- function(state_name, constituency_name, lon, lat) {
@@ -314,7 +316,8 @@ map_dfr(levels(may2026$state_name), function(st) {
     return(tibble())
   }
 
-  st_read(map_path, quiet = TRUE) %>%
+  read_parquet(map_path, as_data_frame = FALSE) %>%
+    st_as_sf() %>%
     mutate(
       lon = st_coordinates(st_point_on_surface(geometry))[, 1],
       lat = st_coordinates(st_point_on_surface(geometry))[, 2],
@@ -336,7 +339,8 @@ map_dfr(levels(may2026$state_name), function(st) {
     return(tibble())
   }
 
-  st_read(map_path, quiet = TRUE) %>%
+  read_parquet(map_path, as_data_frame = FALSE) %>%
+    st_as_sf() %>%
     mutate(
       state_name = state,
       constituency_no = as.integer(ac),
