@@ -699,7 +699,9 @@ alliance_summary %>%
 
 This batch is not uniform. Assam and West Bengal are lopsided once you group the parties into blocs, while Kerala, Puducherry, and especially Tamil Nadu stay much more competitive at the alliance level.
 
-```{r swing-plot, fig.width=10, fig.height=8}
+```{r swing-plot}
+#| fig-width: 10
+#| fig-height: 8
 state_swing %>%
   filter(alliance != "Other") %>%
   mutate(
@@ -723,7 +725,9 @@ state_swing %>%
   theme_elections()
 ```
 
-```{r constituency-map-margin, fig.width=12, fig.height=10}
+```{r constituency-map-margin}
+#| fig-width: 12
+#| fig-height: 10
 library(patchwork)
 
 map_states <- c("Assam", "Kerala", "Tamil Nadu", "West Bengal")
@@ -758,7 +762,9 @@ map(map_states, function(st) {
   )
 ```
 
-```{r constituency-map-corners, fig.width=12, fig.height=10}
+```{r constituency-map-corners}
+#| fig-width: 12
+#| fig-height: 10
 map(map_states, function(st) {
   map_data %>%
     filter(state_name == st) %>%
@@ -785,7 +791,9 @@ map(map_states, function(st) {
 
 The old notebooks always end up here for a reason: the number of straight fights, three-cornered seats, and crowded contests changes the way swings should be read. In this batch, Assam and West Bengal move toward cleaner head-to-head contests, while Puducherry and Tamil Nadu get more fragmented.
 
-```{r corner-plot, fig.width=10, fig.height=8}
+```{r corner-plot}
+#| fig-width: 10
+#| fig-height: 8
 corner_distribution %>%
   filter(corners <= 5) %>%
   mutate(
@@ -839,7 +847,9 @@ two_corner_outcomes %>%
   )
 ```
 
-```{r seat-plot, fig.width=9.5, fig.height=8}
+```{r seat-plot}
+#| fig-width: 9.5
+#| fig-height: 8
 alliance_tally %>%
   mutate(
     state_name = fct_rev(state_name),
